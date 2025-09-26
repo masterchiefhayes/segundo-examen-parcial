@@ -1,0 +1,21 @@
+{% extends 'plataforma/base.html' %}
+
+{% block title %}Videos{% endblock %}
+
+{% block content %}
+<h2>Lista de Vídeos</h2>
+<ul>
+    {% for video in videos %}
+        <li>{{ video.titulo }} - {{ video.descripcion }} - <a href="{{ video.url }}">Ver</a></li>
+    {% empty %}
+        <li>No hay videos aún</li>
+    {% endfor %}
+</ul>
+
+<h3>Agregar Video</h3>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+</form>
+{% endblock %}

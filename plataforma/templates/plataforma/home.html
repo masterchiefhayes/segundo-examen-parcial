@@ -1,0 +1,13 @@
+{% extends 'plataforma/base.html' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<h2>Bienvenido a Cursos en Línea</h2>
+<p>Usa el menú para navegar:</p>
+<ul>
+    <li><a href="{% url 'videos' %}">Videos</a></li>
+    <li><a href="{% url 'usuarios' %}">Usuarios</a></li>
+    <li><a href="{% url 'creditos' %}">Créditos</a></li>
+</ul>
+{% endblock %}

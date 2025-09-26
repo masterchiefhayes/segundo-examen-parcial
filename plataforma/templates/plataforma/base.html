@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Cursos en Línea{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        header { background: #007bff; color: white; padding: 10px; }
+        nav a { margin: 0 10px; color: white; text-decoration: none; }
+        section { margin-top: 20px; }
+        form input, form textarea { display: block; margin-bottom: 10px; width: 300px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Cursos en Línea</h1>
+        <nav>
+            <a href="{% url 'videos' %}">Videos</a>
+            <a href="{% url 'usuarios' %}">Usuarios</a>
+            <a href="{% url 'creditos' %}">Créditos</a>
+        </nav>
+    </header>
+    <section>
+        {% block content %}
+        {% endblock %}
+    </section>
+</body>
+</html>
+
+

@@ -1,0 +1,21 @@
+{% extends 'plataforma/base.html' %}
+
+{% block title %}Usuarios{% endblock %}
+
+{% block content %}
+<h2>Lista de Usuarios</h2>
+<ul>
+    {% for usuario in usuarios %}
+        <li>{{ usuario.nombre }} - {{ usuario.correo }}</li>
+    {% empty %}
+        <li>No hay usuarios aún</li>
+    {% endfor %}
+</ul>
+
+<h3>Agregar Usuario</h3>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+</form>
+{% endblock %}
